@@ -1,0 +1,144 @@
+:root {
+  --bg:#f7f7f8;
+  --card:#ffffff;
+  --accent:#2563eb; 
+  --text:#222;
+}
+* { box-sizing:border-box }
+body {
+  font-family: Inter, Segoe UI, Arial, sans-serif;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+
+
+.sidebar {
+  width: 240px;
+  background: var(--card);
+  height: 100vh;
+  padding: 20px;
+  position: fixed;
+  left: 0;
+  top: 0;
+  box-shadow: 2px 0 6px rgba(0,0,0,0.08);
+  transition: transform 0.3s ease-in-out;
+  z-index: 1000;
+}
+.sidebar nav a {
+  display: block;
+  padding: 12px 10px;
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 500;
+  border-radius: 6px;
+}
+.sidebar nav a:hover {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* Sidebar hidden */
+.sidebar.hidden {
+  transform: translateX(-100%);
+}
+
+/* Brand */
+.brand {
+  margin-bottom: 20px;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+/* Topbar */
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+/* Hamburger menu */
+.hamburger {
+  width: 44px;       /* increased size */
+  height: 36px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 6px;      /* more clickable area */
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+.hamburger span {
+  display: block;
+  height: 4px;       /* thicker bars */
+  background: var(--text);
+  border-radius: 3px;
+  transition: all 0.3s ease;
+}
+
+/* Content */
+.content {
+  margin-left: 240px;
+  padding: 20px;
+  transition: margin-left 0.3s ease-in-out;
+}
+.content.full {
+  margin-left: 0;
+}
+
+/* Page */
+.page {
+  background: var(--card);
+  padding: 18px;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+
+/* Tables */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.table th, .table td {
+  padding: 8px;
+  border-bottom: 1px solid #eee;
+  text-align: left;
+}
+
+/* Forms */
+.form-row { margin-bottom: 12px; }
+label { display:block; margin-bottom:6px; }
+input[type="text"], input[type="email"], select {
+  width:100%;
+  padding:8px;
+  border:1px solid #ddd;
+  border-radius:6px;
+}
+button {
+  padding:10px 14px;
+  border-radius:8px;
+  border:none;
+  background:var(--accent);
+  color: #fff;
+  font-weight: 500;
+  cursor:pointer;
+}
+button:hover {
+  background:#1d4ed8;
+}
+
+/* Mobile view */
+@media(max-width:800px) {
+  .sidebar {
+    transform: translateX(-100%);
+  }
+  .sidebar.active {
+    transform: translateX(0);
+  }
+  .content {
+    margin-left: 0;
+  }
+}
